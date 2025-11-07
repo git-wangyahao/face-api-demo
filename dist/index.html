@@ -1,0 +1,114 @@
+<!--
+ * @Author: wangyahao 798304394@qq.com
+ * @Date: 2025-08-18 11:13:54
+ * @LastEditors: wangyahao 798304394@qq.com
+ * @LastEditTime: 2025-08-18 11:40:04
+ * @FilePath: /人脸识别h5/index.html
+ * @Description: 请输入描述
+ * 
+ * Copyright (c) 2025 by wangyahao 798304394@qq.com, All Rights Reserved. 
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>人脸识别打卡系统</title>
+  
+  <script type="module" crossorigin src="./assets/index-e98ddf7b.js"></script>
+  <link rel="stylesheet" href="./assets/index-5864355d.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>人脸识别打卡系统</h1>
+    </header>
+    
+    <main class="main-content">
+      <div class="container">
+        <div id="login-section" class="section">
+          <h2>用户登录</h2>
+          <div class="form-group">
+            <input type="text" id="username" placeholder="用户名" class="input-field">
+          </div>
+          <div class="form-group">
+            <input type="password" id="password" placeholder="密码" class="input-field">
+          </div>
+          <button id="login-btn" class="btn primary-btn">登录</button>
+        </div>
+        
+        <div id="face-recognition-section" class="section hidden">
+          <h2 class="face-recognition-title">拿起手机，完成动作验证</h2>
+          <div class="video-container circular-video">
+            <div class="video-wrapper">
+              <video id="video" width="100%" height="auto" autoplay muted playsinline webkit-playsinline x5-playsinline></video>
+              <canvas id="overlay" class="overlay"></canvas>
+              <div id="action-label" class="action-label">准备中...</div>
+            </div>
+          </div>
+          <div class="action-instruction">
+            <div class="action-icon" id="action-icon">👀</div>
+            <div class="action-text" id="action-text">请按照提示完成动作验证</div>
+            <div class="action-progress">
+              <div id="action-progress-bar" class="action-progress-bar"></div>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="register-face-btn" class="btn primary-btn">注册人脸</button>
+            <button id="capture-btn" class="btn primary-btn">手动打卡</button>
+            <button id="switch-camera-btn" class="btn secondary-btn">切换摄像头</button>
+            <div class="auto-clockin-toggle">
+              <label for="auto-clockin-switch">自动打卡</label>
+              <label class="switch">
+                <input type="checkbox" id="auto-clockin-switch" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+          <div id="recognition-result" class="result-container hidden">
+            <div class="result-message"></div>
+          </div>
+        </div>
+        
+        <div id="attendance-records-section" class="section hidden">
+          <h2>打卡记录</h2>
+          <div class="records-container">
+            <table id="records-table" class="records-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>时间</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="records-body">
+                <!-- 打卡记录将通过JavaScript动态添加 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="footer">
+      <div class="nav-bar">
+        <div class="nav-item active" data-target="face-recognition-section">
+          <span class="nav-icon">📷</span>
+          <span class="nav-text">打卡</span>
+        </div>
+        <div class="nav-item" data-target="attendance-records-section">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">记录</span>
+        </div>
+        <div class="nav-item" id="logout-btn">
+          <span class="nav-icon">↩️</span>
+          <span class="nav-text">退出</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- 主应用脚本 -->
+  
+</body>
+</html>
